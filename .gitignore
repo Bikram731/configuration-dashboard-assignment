@@ -1,0 +1,11 @@
+# Editor directories
+.vscode/
+.idea/
+
+# OS Junk
+.DS_Store
+Thumbs.db
+
+# Safety Net (Just in case)
+.env
+node_modules/

@@ -1,0 +1,49 @@
+openapi: 3.0.0
+info:
+  title: Configuration API
+  description: API for fetching and updating configuration matrices.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/configurations/{id}:
+    get:
+      summary: Fetch configuration by ID
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+          description: The Configuration ID (e.g., qwertyuiop)
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: array
+                  items:
+                    type: string
+    put:
+      summary: Update remark for a configuration
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                remark:
+                  type: string
+      responses:
+        '200':
+          description: Update successful
